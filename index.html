@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muriel Pilates Studio | Bienestar en Huechuraba</title>
+<meta name="description" content="Muriel Pilates Studio — clases de pilates, workshops y formación de instructoras en Huechuraba, Santiago. Agenda tu clase de experiencia gratis.">
+<meta name="keywords" content="pilates, Huechuraba, reformer, clases de pilates, formación instructoras, Santiago">
+<meta property="og:title" content="Muriel Pilates Studio">
+<meta property="og:description" content="Tu espacio de bienestar en Huechuraba. Agenda tu clase gratis.">
+<meta property="og:image" content="https://lupdups.cl/murielpilates/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-bg: #F9F5F0;
+    --color-primary: #4A7C6F;
+    --color-primary-dark: #3A6357;
+    --color-text: #2C2C2C;
+    --color-text-light: #7A7A7A;
+    --color-white: #FFFFFF;
+    --color-accent: #E8DDD0;
+    --font-title: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  a { text-decoration: none; color: inherit; }
+
+  ul { list-style: none; }
+
+  h1, h2, h3 {
+    font-family: var(--font-title);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-label {
+    font-family: var(--font-body);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 36px;
+    border-radius: 40px;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  .btn-primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+  .btn-primary:hover {
+    background: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(74, 124, 111, 0.3);
+  }
+
+  .btn-white {
+    background: var(--color-white);
+    color: var(--color-primary);
+  }
+  .btn-white:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 10px 24px;
+    font-size: 0.85rem;
+  }
+  .btn-outline:hover {
+    background: var(--color-primary);
+    color: var(--color-white);
+  }
+
+  /* ---------- NAV ---------- */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(249, 245, 240, 0);
+    transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+    padding: 26px 0;
+  }
+  .navbar.scrolled {
+    background: rgba(249, 245, 240, 0.96);
+    box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+    padding: 14px 0;
+    backdrop-filter: blur(6px);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+  .navbar.scrolled .nav-logo,
+  .nav-logo.dark { color: var(--color-text); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--color-text);
+    position: relative;
+    padding-bottom: 4px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--color-primary);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--color-primary);
+    color: var(--color-white) !important;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+  }
+  .nav-cta::after { display: none; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 1100;
+  }
+  .hamburger span {
+    width: 26px;
+    height: 2px;
+    background: var(--color-text);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 78%;
+    max-width: 320px;
+    height: 100vh;
+    background: var(--color-white);
+    z-index: 1050;
+    padding: 100px 40px;
+    transition: right 0.4s ease;
+    box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+  }
+  .mobile-menu.open { right: 0; }
+  .mobile-menu ul { display: flex; flex-direction: column; gap: 28px; }
+  .mobile-menu a { font-size: 1.1rem; font-weight: 500; }
+
+  .menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+  .menu-overlay.open { opacity: 1; pointer-events: auto; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(160deg, #EDE4D8 0%, #D9CBB8 45%, #A9BFAE 100%);
+    overflow: hidden;
+    padding: 0 24px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.35), transparent 55%),
+                radial-gradient(circle at 80% 80%, rgba(74,124,111,0.25), transparent 55%);
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 44, 44, 0.08);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+  .hero-eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin-bottom: 24px;
+    display: inline-block;
+  }
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5.2rem);
+    color: var(--color-text);
+    margin-bottom: 20px;
+  }
+  .hero p.tagline {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    color: var(--color-text);
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 22px;
+    height: 36px;
+    border: 2px solid var(--color-text);
+    border-radius: 20px;
+    opacity: 0.5;
+    z-index: 2;
+  }
+  .scroll-cue::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 4px;
+    height: 8px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    animation: scrollDot 1.6s infinite;
+  }
+  @keyframes scrollDot {
+    0% { opacity: 1; top: 6px; }
+    100% { opacity: 0; top: 18px; }
+  }
+
+  /* ---------- REVEAL ANIM ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.12s; }
+  .reveal-delay-2 { transition-delay: 0.24s; }
+  .reveal-delay-3 { transition-delay: 0.36s; }
+
+  section { padding: 110px 0; }
+
+  .section-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 64px;
+  }
+  .section-head h2 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    color: var(--color-text);
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about {
+    background: var(--color-white);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .about-image {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: 14px;
+    background: linear-gradient(150deg, var(--color-accent), #cfd9cf 80%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .about-image span.placeholder-icon {
+    font-family: var(--font-title);
+    font-size: 5rem;
+    color: var(--color-primary);
+    opacity: 0.5;
+  }
+  .about-image::after {
+    content: 'Muriel';
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    font-style: italic;
+    color: var(--color-primary-dark);
+  }
+  .about-text h2 {
+    font-size: clamp(2rem, 3.6vw, 2.7rem);
+    margin-bottom: 24px;
+  }
+  .about-text p {
+    color: var(--color-text-light);
+    margin-bottom: 18px;
+    font-size: 1.02rem;
+  }
+  .about-text strong { color: var(--color-text); font-weight: 700; }
+  .about-quote {
+    margin-top: 28px;
+    padding-left: 20px;
+    border-left: 3px solid var(--color-primary);
+    font-family: var(--font-title);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--color-primary-dark);
+  }
+
+  /* ---------- SERVICIOS ---------- */
+  .services { background: var(--color-bg); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .service-card {
+    background: var(--color-white);
+    padding: 48px 34px;
+    border-radius: 16px;
+    text-align: center;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  }
+  .service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  }
+  .service-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-accent);
+    border-radius: 50%;
+  }
+  .service-icon svg { width: 30px; height: 30px; stroke: var(--color-primary); }
+  .service-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+  }
+  .service-card p {
+    color: var(--color-text-light);
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  /* ---------- CLASE EXPERIENCIA ---------- */
+  .experience {
+    background: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .experience::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -200px;
+    right: -150px;
+  }
+  .experience-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+  .experience h2 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin-bottom: 22px;
+  }
+  .experience p {
+    font-size: 1.1rem;
+    opacity: 0.92;
+    margin-bottom: 40px;
+  }
+
+  /* ---------- GALERIA ---------- */
+  .gallery { background: var(--color-white); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .gallery-item {
+    position: relative;
+    aspect-ratio: 1/1;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-accent), #b9c9bd);
+    cursor: pointer;
+  }
+  .gallery-item:nth-child(2n) {
+    background: linear-gradient(135deg, #dfd2c2, var(--color-primary));
+  }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 44, 44, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay span {
+    color: var(--color-white);
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  /* ---------- TESTIMONIOS ---------- */
+  .testimonials { background: var(--color-accent); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .testimonial-card {
+    background: var(--color-white);
+    padding: 40px 32px;
+    border-radius: 16px;
+  }
+  .testimonial-quote {
+    font-family: var(--font-title);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-text);
+    margin-bottom: 26px;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--color-primary);
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-title);
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+  .author-name {
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  .author-role {
+    color: var(--color-text-light);
+    font-size: 0.82rem;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    background: #223530;
+    color: #E8DDD0;
+    padding: 80px 0 32px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+  }
+  .footer-brand h2 {
+    font-size: 2rem;
+    color: var(--color-white);
+    margin-bottom: 14px;
+  }
+  .footer-brand p {
+    opacity: 0.75;
+    font-size: 0.95rem;
+    max-width: 320px;
+  }
+  .footer-col h4 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--color-white);
+    opacity: 0.85;
+  }
+  .footer-col ul li { margin-bottom: 14px; font-size: 0.95rem; opacity: 0.85; }
+  .footer-col ul li a:hover { opacity: 0.7; text-decoration: underline; }
+  .footer-final {
+    text-align: center;
+    font-family: var(--font-title);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--color-white);
+    padding: 40px 0;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .footer-bottom {
+    text-align: center;
+    font-size: 0.82rem;
+    opacity: 0.6;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    z-index: 900;
+    transition: transform 0.25s ease;
+  }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    section { padding: 76px 0; }
+  }
+
+  @media (min-width: 901px) {
+    .wa-float { display: none; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-buttons { flex-direction: column; width: 100%; }
+    .hero-buttons .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#hero" class="nav-logo">Muriel Pilates Studio</a>
+    <ul class="nav-links">
+      <li><a href="#sobre-muriel">Sobre Muriel</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#experiencia">Clase Gratis</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#testimonios">Testimonios</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20agendar%20mi%20clase%20de%20experiencia%20gratis." target="_blank" rel="noopener" class="nav-cta">Agenda tu clase</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#sobre-muriel">Sobre Muriel</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#experiencia">Clase Gratis</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#testimonios">Testimonios</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20agendar%20mi%20clase%20de%20experiencia%20gratis." target="_blank" rel="noopener" class="btn btn-primary">Agenda tu clase</a></li>
+  </ul>
+</div>
+
+<header class="hero" id="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Huechuraba · Santiago</span>
+    <h1>Muriel Pilates Studio</h1>
+    <p class="tagline">Tu espacio de bienestar en Huechuraba</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20agendar%20mi%20clase%20de%20experiencia%20gratis." target="_blank" rel="noopener" class="btn btn-primary">Agenda tu clase gratis</a>
+      <a href="#sobre-muriel" class="btn btn-outline">Conoce el estudio</a>
+    </div>
+  </div>
+  <div class="scroll-cue"></div>
+</header>
+
+<section class="about" id="sobre-muriel">
+  <div class="container about-grid">
+    <div class="about-image reveal">
+      <span class="placeholder-icon">M</span>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <span class="section-label">Quién es Muriel</span>
+      <h2>Una guía dedicada a tu constancia, no a tu perfección</h2>
+      <p>
+        Muriel es instructora de pilates <strong>certificada internacionalmente en Brasil</strong>,
+        con más de <strong>[AÑOS] años de experiencia</strong> formando cuerpos y mentes a través
+        del movimiento consciente. Su trabajo no se detiene en el mat: también ha formado a
+        decenas de futuras instructoras, transmitiendo un método riguroso y humano.
+      </p>
+      <p>
+        Para Muriel, el pilates no es un ideal de perfección física, sino una práctica de
+        constancia: un espacio semanal donde el cuerpo se escucha, se fortalece y se cuida.
+        Cada clase está pensada para acompañarte donde estás hoy, sin comparaciones ni prisa.
+      </p>
+      <p class="about-quote">"El pilates transforma cuando se practica con constancia, no cuando se busca la perfección."</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Servicios</span>
+      <h2>Encuentra tu práctica ideal</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="5" r="2"></circle>
+            <path d="M12 7v6l-3 8M12 13l3 8M7 11l5 2 5-2"></path>
+          </svg>
+        </div>
+        <h3>Clases de Pilates</h3>
+        <p>Clases personalizadas en reformer y máquinas, para todos los niveles.</p>
+        <a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20las%20clases%20de%20Pilates." target="_blank" rel="noopener" class="btn btn-outline">Más información</a>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <h3>Cursos y Workshops</h3>
+        <p>Instancias de aprendizaje intensivo para profundizar tu práctica.</p>
+        <a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20los%20cursos%20y%20workshops." target="_blank" rel="noopener" class="btn btn-outline">Más información</a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+            <path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"></path>
+          </svg>
+        </div>
+        <h3>Formación de Instructoras</h3>
+        <p>Programa profesional para quienes quieren enseñar pilates con fundamento real.</p>
+        <a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20la%20formaci%C3%B3n%20de%20instructoras." target="_blank" rel="noopener" class="btn btn-outline">Más información</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience" id="experiencia">
+  <div class="container experience-content reveal">
+    <h2>Tu primera clase, sin costo</h2>
+    <p>
+      Ven a conocer el estudio, nuestro equipo y método de trabajo con una clase de experiencia
+      completamente gratuita. Sin compromiso: solo tú, tu cuerpo y un espacio pensado para ti.
+    </p>
+    <a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20mi%20clase%20de%20experiencia%20gratis." target="_blank" rel="noopener" class="btn btn-white">Quiero mi clase gratis</a>
+  </div>
+</section>
+
+<section class="gallery" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Galería</span>
+      <h2>Un vistazo al estudio</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item reveal"><div class="gallery-overlay"><span>Muriel Pilates Studio</span></div></div>
+      <div class="gallery-item reveal reveal-delay-1"><div class="gallery-overlay"><span>Muriel Pilates Studio</span></div></div>
+      <div class="gallery-item reveal reveal-delay-2"><div class="gallery-overlay"><span>Muriel Pilates Studio</span></div></div>
+      <div class="gallery-item reveal"><div class="gallery-overlay"><span>Muriel Pilates Studio</span></div></div>
+      <div class="gallery-item reveal reveal-delay-1"><div class="gallery-overlay"><span>Muriel Pilates Studio</span></div></div>
+      <div class="gallery-item reveal reveal-delay-2"><div class="gallery-overlay"><span>Muriel Pilates Studio</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonios">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-label">Testimonios</span>
+      <h2>Historias de nuestras alumnas</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <p class="testimonial-quote">"Llegué con dolor de espalda crónico y hoy me siento más fuerte y presente en mi cuerpo que nunca."</p>
+        <div class="testimonial-author">
+          <div class="avatar-circle">C</div>
+          <div>
+            <div class="author-name">Carolina M.</div>
+            <div class="author-role">Alumna hace 2 años</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <p class="testimonial-quote">"Muriel tiene una forma de enseñar que te hace sentir acompañada, nunca juzgada. Es mi momento de la semana."</p>
+        <div class="testimonial-author">
+          <div class="avatar-circle">P</div>
+          <div>
+            <div class="author-name">Paula R.</div>
+            <div class="author-role">Alumna hace 8 meses</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <p class="testimonial-quote">"Empecé el programa de formación y no solo aprendí la técnica, aprendí a habitar mi cuerpo con más consciencia."</p>
+        <div class="testimonial-author">
+          <div class="avatar-circle">V</div>
+          <div>
+            <div class="author-name">Valentina S.</div>
+            <div class="author-role">Instructora en formación</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h2>Muriel Pilates Studio</h2>
+        <p>Un espacio boutique de pilates en Huechuraba, dedicado a tu bienestar, constancia y crecimiento personal.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li>Av. Pedro Fontova 6441, Huechuraba</li>
+          <li><a href="https://wa.me/56946488159" target="_blank" rel="noopener">+56 9 4648 8159</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Síguenos</h4>
+        <ul>
+          <li><a href="https://instagram.com/murielpilates" target="_blank" rel="noopener">@murielpilates</a></li>
+          <li><a href="https://wa.me/56946488159" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-final">Tu espacio de pilates te espera</div>
+    <div class="footer-bottom">&copy; 2025 Muriel Pilates Studio. Todos los derechos reservados.</div>
+  </div>
+</footer>
+
+<a href="https://wa.me/56946488159?text=Hola%20Muriel!%20Quiero%20agendar%20mi%20clase%20de%20experiencia%20gratis." target="_blank" rel="noopener" class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.39c1.45.79 3.08 1.21 4.75 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.83 14.06c-.24.68-1.4 1.31-1.93 1.35-.49.05-1.06.07-1.71-.11-.39-.11-.9-.29-1.55-.57-2.72-1.18-4.5-3.93-4.63-4.11-.13-.18-1.11-1.48-1.11-2.83 0-1.35.71-2 .96-2.28.25-.28.55-.34.73-.34.18 0 .37 0 .53.01.17.01.4-.06.62.48.24.58.81 2 .88 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1 2.08 1.32 2.37 1.47.29.15.46.13.63-.05.17-.18.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.93.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+</a>
+
+<script>
+(function () {
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 40) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  var hamburger = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var menuOverlay = document.getElementById('menuOverlay');
+
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    menuOverlay.classList.remove('open');
+  }
+
+  hamburger.addEventListener('click', function () {
+    var isOpen = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    menuOverlay.classList.toggle('open', isOpen);
+  });
+  menuOverlay.addEventListener('click', closeMenu);
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    observer.observe(el);
+  });
+})();
+</script>
+
+</body>
+</html>
